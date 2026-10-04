@@ -26,20 +26,27 @@ usually the expensive implementing model.
 - Launch with `run_in_background: true`. The harness notifies you as each agent
   finishes, which is when you dispatch that reviewer's verifiers.
 
-## Pi (pi-subagents)
+## Pi (pi-tools)
 
-- Tool: `subagent`. Type: `general-purpose` (inherits AGENTS.md).
+- Tool: `subagent`. Set `agent: "general-purpose"` (inherits AGENTS.md) and an
+  explicit absolute `cwd`.
 - Model: the full `provider/id` from the tier table. Don't use short names
   like `sol`; they can match more than one model generation. Only list models
   the account can actually use: a model that fails (no credits, not available
   on the plan) costs a retry before the review starts.
 - `thinking`: `medium` for reviewers and verifiers, `high` for a strong-tier
   correctness reviewer. Don't use `xhigh` or `max`.
-- `max_turns`: 40 for reviewers (50 when the reach includes fit), 20 for
-  verifiers. This is the stop, not a wall-clock timeout.
-- Launch with `run_in_background: true` and collect with
-  `get_subagent_result`, dispatching a reviewer's verifiers as soon as its
-  result is in.
+- The budgets in `reviewer.md` and `verifier.md` are prompt instructions,
+  not enforced tool parameters. Don't replace them with a short wall-clock
+  timeout.
+- Launch with `background: true`; completion is automatic. Continue independent
+  work, then call `wait_for_subagents` to collect ready reports or yield quietly.
+  It's model-only and can't be called inside codemode.
+- Dispatch a reviewer's verifiers as soon as its report arrives. Collect every
+  required report before the final review handoff; if nothing independent
+  remains, yield rather than answer early. Don't emit acknowledgment-only replies.
+- Use `get_subagent_result` for explicit inspection, not routine polling.
+  Don't read full transcripts just to wait.
 
 ## Anything else
 
