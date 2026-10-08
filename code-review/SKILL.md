@@ -38,8 +38,13 @@ All optional. The skill decides everything else from the diff.
   | `<path>` | Uncommitted changes under that path |
   | git ref/range | That span |
 
-- **Intent** — one sentence on what the change is for. If you're the agent that
-  just made the change, pass it; don't make the review reconstruct it.
+- **Intent** — why the change was made: the goal or problem, the task, plan, or
+  ticket it implements, what done looks like, and decisions or constraints a
+  reviewer would otherwise flag as mistakes. Without it a review can only check
+  that the code is consistent with itself, not that it does the right thing.
+  If you're the agent that made the change, pass it; you have it and the review
+  doesn't. Pass the content (text or a path to a file), not just an id:
+  reviewers may run where the tracker isn't reachable.
 
 - **Prior review** — the report from an earlier review of this change (the text
   or a path to it). Pass it whenever you're asking for a review after fixing
@@ -61,9 +66,20 @@ Do this yourself with a few commands. No subagent.
 2. Get `git diff --numstat` for the same scope. Note changed lines and files of
    non-test code, excluding lockfiles, generated files, vendored code, and
    snapshots.
-3. Intent: use what the caller passed. Otherwise the commit messages
-   (`git log <base>..HEAD`) or PR body. Ask the human for one sentence only if
-   none of those exist.
+3. **Intent.** Write it to `intent.md` next to the diff. Start from what the
+   caller passed, and fill gaps from:
+   - this conversation, if the change was made or discussed in it;
+   - the task, plan, or ticket the change implements -- named by the caller, a
+     commit message, the PR, or the branch -- read with whatever tracks it
+     (things, `gh issue view`, ...);
+   - the PR body and the issues it links;
+   - commit messages (`git log <base>..HEAD`).
+
+   Keep what a reviewer needs: the goal, what done looks like, decisions and
+   constraints, and what's out of scope. Quote or summarize, up to about a page;
+   not the whole plan. List the sources at the top. If none of these says more
+   than the code does, ask the human what the change is for. With no human to
+   ask, continue, and the report says the review ran without intent.
 4. **Recheck?** If the caller passed a prior review, or this conversation holds
    one from this skill and the caller is asking again after fixes, go to
    [Recheck](#recheck) instead.
@@ -150,7 +166,7 @@ and follow it.
 
 Repo: <repo path>
 Diff: <path to diff file>   (scope: <scope>)
-Intent: <one sentence>
+Intent: <path to intent.md>
 Reach: <change and immediate flow | also fit with existing code>
 Lens: <lens group, or "all lenses">; for a correctness split, the files in this reviewer's area
 Skills to load: <names, or none>
@@ -197,7 +213,7 @@ refute it.
 
   Repo: <repo path>
   Diff: <path to diff file>
-  Intent: <one sentence>
+  Intent: <path to intent.md>
   Finding: <the finding, verbatim, with file:line and stated failure>
   ```
 
@@ -234,6 +250,7 @@ Suggestion.
 
 ```
 Reviewed: <scope> at <HEAD sha>, <with | without> uncommitted changes
+Intent from: <sources, or "none -- reviewed the code alone">
 
 ## What changed and why
 <one paragraph>

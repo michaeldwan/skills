@@ -7,7 +7,10 @@ don't pad.
 
 ## Read the change in its flow
 
-1. Read the diff file you were given. Don't re-run `git diff`.
+1. Read the intent file, then the diff file you were given. Don't re-run
+   `git diff`. The intent says why the change was made; judge the change
+   against it. A decision the intent records isn't a finding unless it causes
+   a concrete failure the intent didn't accept.
 2. Load the skills named in your prompt, if any. Don't load others.
 3. For each hunk that matters to your lens, read the enclosing function and its
    direct callers and callees. Go further only when a specific question needs it

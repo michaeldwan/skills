@@ -8,13 +8,16 @@ agents.
 
 1. Read the cited lines and enough around them to follow the flow: the
    enclosing function, and the callers or callees the finding depends on. The
-   diff file is there if you need to see what changed.
+   diff file is there if you need to see what changed, and the intent file if
+   you need to know why.
 2. Try to refute it. Common ways a finding is wrong:
    - the case is already handled (a guard, a caller, a type, a framework
      guarantee)
    - the stated input can't reach this code
    - the reviewer misread the flow or the diff
    - the problem predates the change and the change doesn't make it worse
+   - the behavior is a decision the intent file records, and the stated
+     failure is one the intent accepted
    - for a fit finding: the "duplicate" does something materially different,
      or the "missed site" doesn't need the change
 3. Stop when you have an answer. Budget: about 10 tool calls. Reason from the
