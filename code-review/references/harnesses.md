@@ -12,7 +12,7 @@ models ship, update the table, not SKILL.md.
 | --- | --- | --- | --- |
 | fast | nothing yet | `haiku` | `openai-codex/gpt-6-luna` |
 | standard | reviewers, verifiers | `sonnet` | `openai-codex/gpt-5.6-terra` |
-| strong | correctness reviewer on risky diffs (SKILL.md Step 4) | `opus` | `openai-codex/gpt-6-sol` |
+| strong | correctness reviewer on risky diffs (SKILL.md Step 4) | `opus` | `openai-codex/gpt-6.1-sol` |
 
 Always set the model explicitly. Omitting it inherits the parent's, which is
 usually the expensive implementing model.
